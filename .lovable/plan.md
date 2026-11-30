@@ -1,21 +1,19 @@
-# SEO ke agle qadam (Rare Signs Apparel)
+# Product schema warning ka hal (bina jhooti qeemat ya rating ke)
 
-## Website par (main kar sakta hoon)
-1. **B2B Product Schema (Option 1)** – product pages ke structured data mein manufacturer, brand, countryOfOrigin (Pakistan), material aur category shamil karna. Koi jhooti qeemat, rating ya review nahi.
-2. **Smart WhatsApp Inquiry** – product page se 1-click message: product ka naam, andaza quantity, buyer ka mulk. Is se visitors leads mein badlenge (Google engagement bhi dekhta hai).
-3. **Homepage par seasonal hub links** – Basketball, Hoodies, Tracksuits aur 4 export pages tak seedhe links, taake Google naye pages jaldi dhoondhe.
-4. **Har mahine 2 naye buyer guides** – jaise "Custom basketball uniforms wholesale USA", "Hoodie GSM guide for bulk orders", har guide se products aur country pages ko link.
-5. **Speed check** – images ka size aur pehli screen ki loading behtar karna (mobile ranking ke liye).
+## Masla
+Search Console 2 product pages (Prime Baseball/Softball Uniforms, Elite Pullover Hoodies) par keh raha hai ke Product schema mein "offers", "review" ya "aggregateRating" nahi. Hamari site B2B quotation par chalti hai, is liye asal fixed price ya customer rating mojood nahi. Google bina price ke "offers" qubool nahi karta, aur jhooti price/rating lagana Google policy ke khilaf hai.
 
-## Aap ke karne ke kaam (website se bahar)
-1. **Publish** karein, phir Search Console mein sitemap dobara submit karein aur 404 par "Validate Fix" dabayein.
-2. **Google Business Profile** banayein (asal factory address ke sath).
-3. B2B directories par listing: Europages, Kompass, TradeKey, Alibaba/ExportHub, SCCI member list.
-4. **LinkedIn company page** aur har hafte 1 post blog link ke sath.
-5. **Asal factory photos/video** – AI images ki jagah, sab se zyada trust inhi se banta hai.
-6. Spec sheets mein GSM, production time aur shipping ke andaze apne asal numbers se confirm karein.
+## Hal (Option 1 — B2B factory schema)
+- Product pages ka structured data "Product" se badal kar B2B manufacturing format mein: page ko "ItemPage" ke taur par, jis ka main item custom manufacturing service ho (provider: Rare Signs Apparel, areaServed: USA/UK/Europe/Australia, countryOfOrigin: Pakistan).
+- Product ka naam, tasveer, category, material/GSM, brand aur manufacturer sab machine-readable rahenge.
+- Is se "Product snippets" report mein ye warning aage nahi aayegi kyunki page ab retail product snippet ke liye claim nahi karega. Ranking par koi nuqsan nahi; ye warning pehle bhi ranking penalty nahi thi.
+- Breadcrumb schema waisa hi rahega.
+
+## Aap ke karne ka kaam (baad mein)
+- Publish karein, phir Search Console mein is report par "Validate Fix" dabayein.
+- Agar kabhi asal starting wholesale prices hon, to "offers" ke sath wapas Product schema lagaya ja sakta hai.
 
 ## Technical details
-- Schema: `src/routes/products/$slug.tsx` ke head() JSON-LD mein `manufacturer`, `countryOfOrigin`, `material` fields; `offers` tabhi jab asal qeemat mile.
-- WhatsApp: shared inquiry helper mein prefilled `wa.me` text, product page par quantity/country select.
-- Homepage links: existing seasonal section ke neeche link block.
+- `src/routes/products/$slug.tsx` head() JSON-LD: `@type: Product` hata kar `ItemPage` with `mainEntity: { @type: Service, serviceType: "Custom sportswear manufacturing", name, image, category, provider: Organization, areaServed, brand }` + `countryOfOrigin` via additionalProperty.
+- Koi fake price, rating, review nahi.
+- Typecheck + SSR se JSON-LD check.

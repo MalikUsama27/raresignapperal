@@ -60,6 +60,12 @@ const LEGACY_PATHS: Record<string, string> = {
   "/products/%24slug": "/products",
   "/blog/$slug": "/blog",
   "/blog/%24slug": "/blog",
+  "/category/$slug": "/products",
+  "/category/%24slug": "/products",
+  "/export-markets_/$country": "/export-markets",
+  "/export-markets_/%24country": "/export-markets",
+  "/export-markets/$country": "/export-markets",
+  "/export-markets/%24country": "/export-markets",
   "/category/$category/$subcategory": "/products",
   "/category/%24category/%24subcategory": "/products",
 };

@@ -19,3 +19,4 @@
 - Country export pages live in `src/lib/country-markets.ts` (code, not DB) and render via `export-markets_.$country.tsx` (underscore keeps /export-markets a standalone page); why: fixed SEO landing content, no admin editing needed.
 - Product page JSON-LD is ItemPage + Service (no Product type); why: no prices/ratings exist, so Product snippets would always be invalid.
 - AI discovery uses a static public/llms.txt with only public canonical links and explicit crawler groups preserving admin exclusions; why: provide a concise optional discovery aid without advertising internal surfaces or replacing access controls.
+- Buyer FAQs merge existing admin answers with a shared sourcing list; the route loader feeds both native expandable answers and FAQPage JSON-LD from that list, so SSR answers and structured data remain identical without changing admin records.

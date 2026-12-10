@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { ChevronDown } from "lucide-react";
 import { faqsQuery } from "@/lib/queries";
 import { CtaSection, PageHero } from "@/components/site/PageShell";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { canonical } from "@/lib/site";
+import { buyerFaqSchema, mergeBuyerFaqs } from "@/lib/buyer-faqs";
 
 export const Route = createFileRoute("/faq")({
   loader: async ({ context }) => {
     const faqs = await context.queryClient.ensureQueryData(faqsQuery());
-    return { faqs: faqs.map((f) => ({ q: f.question, a: f.answer })) };
+    return { faqs: mergeBuyerFaqs(faqs) };
   },
   head: ({ loaderData }) => ({
     links: [{ rel: "canonical", href: canonical("/faq") }],
@@ -16,28 +16,20 @@ export const Route = createFileRoute("/faq")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: canonical("/faq") },
-      { title: "FAQ | Lead Times, Customisation & Shipping | Rare Signs Apparel" },
+      { title: "Sportswear Sourcing FAQ | Rare Signs Apparel" },
       {
         name: "description",
         content:
-          "Answers on sampling, lead times, customisation, payment terms and worldwide shipping for custom sportswear orders.",
+          "Buyer answers on custom sportswear sourcing: quotation requirements, fabrics, sizing, samples, production planning and international shipping.",
       },
-      { property: "og:title", content: "Frequently Asked Questions | Rare Signs Apparel" },
-      { property: "og:description", content: "Samples, lead times, payment terms and shipping explained." },
+      { property: "og:title", content: "Sportswear Sourcing FAQ | Rare Signs Apparel" },
+      { property: "og:description", content: "Practical answers for teams, brands and wholesalers sourcing custom sportswear from Sialkot, Pakistan." },
     ],
     scripts: loaderData?.faqs.length
       ? [
           {
             type: "application/ld+json",
-            children: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: loaderData.faqs.map((f) => ({
-                "@type": "Question",
-                name: f.q,
-                acceptedAnswer: { "@type": "Answer", text: f.a },
-              })),
-            }),
+            children: JSON.stringify(buyerFaqSchema(loaderData.faqs, canonical("/faq"))),
           },
         ]
       : [],
@@ -46,28 +38,29 @@ export const Route = createFileRoute("/faq")({
 });
 
 function FaqPage() {
-  const { data: faqs } = useSuspenseQuery(faqsQuery());
+  const { faqs } = Route.useLoaderData();
 
   return (
     <>
       <PageHero
         eyebrow="FAQ"
         title="Everything buyers ask before the first order"
-        description="If your question is not covered here, message the export team on WhatsApp — replies usually arrive within a few hours during working days."
+        description="Custom sportswear sourcing, from your first specification to international delivery. For order-specific requirements, contact the export team on WhatsApp or email."
       />
 
       <section className="border-t border-border py-20 md:py-28">
         <div className="container-page max-w-3xl">
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((faq) => (
-              <AccordionItem key={faq.id} value={faq.id} className="border-border">
-                <AccordionTrigger className="text-left font-display text-base">{faq.question}</AccordionTrigger>
-                <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
+          <div className="w-full border-t border-border">
+            {faqs.map((faq, index) => (
+              <details key={faq.question} open={index === 0} className="group border-b border-border">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-left font-display text-base focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                  <span>{faq.question}</span>
+                  <ChevronDown aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+                </summary>
+                <p className="pb-6 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
+              </details>
             ))}
-          </Accordion>
+          </div>
         </div>
       </section>
 

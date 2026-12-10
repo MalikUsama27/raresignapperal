@@ -1,5 +1,9 @@
 # Deployment verification
 
+## Buyer sourcing FAQ
+- [x] Extend the existing FAQ page with practical sourcing answers and matching FAQPage structured data without prices or unconfirmed order promises.
+- [x] Verify sourcing FAQ content, structured data, expandable answers and mobile layout: all 18 answers match one FAQPage schema, SSR includes answers, mobile has no horizontal overflow, no browser errors, and 23 regression tests pass.
+
 ## AI assistant discovery
 - [x] Add a public company summary and explicit AI crawler rules while preserving admin exclusions.
 - [x] Add server-rendered company questions and answers on About using shared facts.

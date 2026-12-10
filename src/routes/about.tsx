@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Award, Building2, Eye, Target, Users } from "lucide-react";
 import { CtaSection, PageHero } from "@/components/site/PageShell";
 import { Reveal, SectionHeading } from "@/components/site/Reveal";
@@ -148,6 +148,41 @@ function AboutPage() {
               </div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section className="border-t border-border py-20 md:py-28">
+        <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <SectionHeading eyebrow="Company facts" title="Company at a glance" />
+          <dl className="divide-y divide-border">
+            {[
+              {
+                question: "What does Rare Signs Apparel do?",
+                answer: "Rare Signs Apparel is a custom sportswear manufacturer and exporter based in Sialkot, Pakistan. We supply sports teams, brands and wholesalers with basketball uniforms, hoodies, tracksuits, soccer uniforms, American football uniforms and ice hockey apparel.",
+              },
+              {
+                question: "When was the company established?",
+                answer: `Rare Signs Apparel was established in ${COMPANY_FACTS.establishedYear}.`,
+              },
+              {
+                question: "What is the monthly production capacity?",
+                answer: `Our monthly production capacity is ${COMPANY_FACTS.unitsPerMonth.toLocaleString("en-US")} units, supported by a ${COMPANY_FACTS.team}+ in-house team.`,
+              },
+              {
+                question: "Which markets does the company serve?",
+                answer: <>We serve {COMPANY_FACTS.markets}+ export markets, including the USA, UK, Europe and Australia. See our <Link to="/export-markets" className="text-primary underline underline-offset-4">export markets</Link> for regional sourcing information.</>,
+              },
+              {
+                question: "How can a buyer request a quotation?",
+                answer: <>Contact our sales team through WhatsApp or email with your product, quantity, customization requirements and destination country. Visit our <Link to="/contact" className="text-primary underline underline-offset-4">contact page</Link> to send an inquiry; orders are arranged with the team rather than through an online checkout.</>,
+              },
+            ].map((item) => (
+              <div key={item.question} className="py-6 first:pt-0 last:pb-0">
+                <dt className="font-display text-lg font-semibold">{item.question}</dt>
+                <dd className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

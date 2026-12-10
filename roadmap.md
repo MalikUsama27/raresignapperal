@@ -1,5 +1,10 @@
 # Deployment verification
 
+## AI assistant discovery
+- [x] Add a public company summary and explicit AI crawler rules while preserving admin exclusions.
+- [x] Add server-rendered company questions and answers on About using shared facts.
+- [x] Verify summary links, crawler rules and About on desktop/mobile: all summary destinations return 200, Contact navigation works, no mobile horizontal overflow or browser errors, and 20 regression tests pass.
+
 ## Organic growth opportunities
 - [x] Deliver a prioritized report using current Search Console evidence and six-country demand research.
 - [x] Apply only safe metadata and existing-page internal links; preserve published article text and records.

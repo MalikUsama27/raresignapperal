@@ -18,3 +18,4 @@
 - Product/category/range titles use `productTitle` (buyer-intent "Custom X Manufacturer…" formula); an admin SEO title wins only if it names "Manufacturer" and the brand. Why: B2B buyers search manufacturer/wholesale terms.
 - Country export pages live in `src/lib/country-markets.ts` (code, not DB) and render via `export-markets_.$country.tsx` (underscore keeps /export-markets a standalone page); why: fixed SEO landing content, no admin editing needed.
 - Product page JSON-LD is ItemPage + Service (no Product type); why: no prices/ratings exist, so Product snippets would always be invalid.
+- AI discovery uses a static public/llms.txt with only public canonical links and explicit crawler groups preserving admin exclusions; why: provide a concise optional discovery aid without advertising internal surfaces or replacing access controls.
